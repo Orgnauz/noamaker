@@ -2,13 +2,13 @@
 -- Run once in the Supabase SQL Editor (project noamaker) BEFORE deploying the site changes.
 alter table public.colors add column if not exists swatch text;
 
-insert into public.colors (id, name, hex, swatch, in_stock, sort_order)
-select coalesce((select max(id) from public.colors),0) + 1, 'משי קשת', '#e0559a',
+insert into public.colors (name, hex, swatch, in_stock, sort_order)
+select 'משי קשת', '#e0559a',
   'linear-gradient(135deg,#e53935 0%,#fb8c00 20%,#fdd835 38%,#43a047 56%,#1e88e5 74%,#8e24aa 100%)', true, 180
 where not exists (select 1 from public.colors where name = 'משי קשת');
 
-insert into public.colors (id, name, hex, swatch, in_stock, sort_order)
-select coalesce((select max(id) from public.colors),0) + 1, 'משי מולטיקולור', '#b8862e',
+insert into public.colors (name, hex, swatch, in_stock, sort_order)
+select 'משי מולטיקולור', '#b8862e',
   'linear-gradient(135deg,#d4af37 0%,#c0703a 30%,#3f8a5a 62%,#5e3c99 100%)', true, 190
 where not exists (select 1 from public.colors where name = 'משי מולטיקולור');
 
