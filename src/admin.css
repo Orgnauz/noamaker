@@ -237,3 +237,5 @@ body.admin img { opacity: 1; }
 @media (max-width: 760px) {
   .i-spec { grid-column: 2 / -1; grid-row: auto; }
 }
+
+.o-coupon { font: 700 .8rem var(--font); color: #2e9d5b; margin-inline-start: 6px; }
