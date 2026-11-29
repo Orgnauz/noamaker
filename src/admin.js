@@ -194,7 +194,7 @@ function orderCard(o) {
     ${o.notes ? `<p class="o-notes">📝 ${esc(o.notes)}</p>` : ''}
 
     <div class="o-row">
-      <strong class="o-total">${ils(o.total)}</strong>
+      <strong class="o-total">${ils(o.total)}${o.discount ? ` <small class="o-coupon" title="לפני הנחה: ${ils(o.subtotal)}">🏷️ ${esc(o.coupon_code)} −${ils(o.discount)}</small>` : ''}</strong>
       <label class="switch">
         <input type="checkbox" data-field="paid" ${o.paid ? 'checked' : ''} />
         <span>${o.paid ? 'שולם בפייבוקס ✔' : 'עוד לא שולם'}</span>
@@ -269,7 +269,7 @@ function renderColors() {
   if (!$('#panel-inventory').hidden) renderInventory();
   $('#colorList').innerHTML = colors.map((c) => `
     <li class="color-row ${c.in_stock ? '' : 'out'}" data-id="${c.id}">
-      <label class="color-pick" style="--c:${esc(c.hex)}"><input type="color" data-cfield="hex" value="${esc(c.hex)}" aria-label="גוון של ${esc(c.name)}" /></label>
+      <label class="color-pick" style="--c:${esc(c.swatch || c.hex)}"><input type="color" data-cfield="hex" value="${esc(c.hex)}" aria-label="גוון של ${esc(c.name)}" /></label>
       <input class="color-name" data-cfield="name" value="${esc(c.name)}" maxlength="40" aria-label="שם הצבע" />
       <label class="switch small">
         <input type="checkbox" data-cfield="in_stock" ${c.in_stock ? 'checked' : ''} />
@@ -369,7 +369,7 @@ function invRow(p) {
   const chosen = st.color_ids.map(colorObj).filter(Boolean);
   const noStock = chosen.length && !chosen.some((c) => c.in_stock);
   const chips = chosen.length
-    ? chosen.map((c) => `<span class="cchip ${c.in_stock ? '' : 'out'}" title="${c.in_stock ? '' : 'נגמר במלאי'}"><i class="dot" style="--c:${esc(c.hex)}"></i>${esc(c.name)}</span>`).join('')
+    ? chosen.map((c) => `<span class="cchip ${c.in_stock ? '' : 'out'}" title="${c.in_stock ? '' : 'נגמר במלאי'}"><i class="dot" style="--c:${esc(c.swatch || c.hex)}"></i>${esc(c.name)}</span>`).join('')
     : '<span class="cchip all">כל הצבעים</span>';
   return `
   <li class="inv-row ${st.hidden ? 'is-hidden' : ''}" data-sku="${esc(p.sku)}">
@@ -426,7 +426,7 @@ function renderChooser() {
   $('#cpSwatches').innerHTML = colors.map((c) => {
     const on = ids.includes(String(c.id));
     const full = !on && ids.length >= MAX_COLORS;
-    return `<button class="swatch ${c.in_stock ? '' : 'is-out'}" aria-pressed="${on}" aria-checked="${on}" data-cpc="${c.id}" ${full ? 'disabled' : ''} style="--c:${esc(c.hex)}">
+    return `<button class="swatch ${c.in_stock ? '' : 'is-out'}" aria-pressed="${on}" aria-checked="${on}" data-cpc="${c.id}" ${full ? 'disabled' : ''} style="--c:${esc(c.swatch || c.hex)}">
       <i></i><span>${esc(c.name)}</span>${c.in_stock ? '' : '<small>נגמר</small>'}${on ? `<em>${ids.indexOf(String(c.id)) + 1}</em>` : ''}
     </button>`;
   }).join('');

@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import products from './products.json';
 import { STORE, CATEGORIES } from './config.js';
-import { sb, fetchColors, fetchProductSettings } from './supabase.js';
+import { sb, fetchColors, fetchProductSettings, checkCoupon } from './supabase.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,6 +58,8 @@ const state = { cat: 'all', q: '', sort: 'default' };
 let cart = load();
 // workshop colors (in stock). null = not loaded / unavailable -> store works without colors
 let colors = null;
+/** CSS background for a color dot (gradient for multicolor filaments) */
+const sw = (c) => esc(c?.swatch || c?.hex || 'transparent');
 const colorById = (id) => (colors || []).find((c) => String(c.id) === String(id));
 // per-product settings from the admin inventory page: { sku: { hidden, color_ids } }
 let settings = {};
@@ -84,6 +86,11 @@ function load() {
 function save() {
   try { localStorage.setItem('noamaker-cart', JSON.stringify(cart)); } catch { /* storage blocked – cart lives in memory */ }
 }
+
+/* ---------- coupon ---------- */
+let coupon = null; // { code, percent, amount, label }
+const discountOf = (subtotal) => !coupon ? 0
+  : Math.min(subtotal, coupon.amount ?? Math.round(subtotal * coupon.percent / 100));
 
 /* ---------- categories ---------- */
 function renderCats() {
@@ -123,7 +130,7 @@ function card(p) {
   const inCart = qtyOfSku(p.sku);
   const pc = colorsFor(p.sku);
   const dots = pc.length
-    ? `<span class="mini-swatches" aria-label="${pc.length} צבעים לבחירה">${pc.slice(0, 6).map((c) => `<i style="--c:${c.hex}"></i>`).join('')}${pc.length > 6 ? `<b>+${pc.length - 6}</b>` : ''}</span>`
+    ? `<span class="mini-swatches" aria-label="${pc.length} צבעים לבחירה">${pc.slice(0, 6).map((c) => `<i style="--c:${sw(c)}"></i>`).join('')}${pc.length > 6 ? `<b>+${pc.length - 6}</b>` : ''}</span>`
     : '';
   const sold = outOfColor(p.sku);
   return `
@@ -194,7 +201,7 @@ const picker = $('#picker'), pickerBackdrop = $('#pickerBackdrop');
 let pick = { sku: null, colorId: null, btn: null, lastFocus: null };
 function renderSwatches() {
   $('#swatches').innerHTML = colorsFor(pick.sku).map((c) => `
-    <button class="swatch" role="radio" aria-checked="${String(c.id) === String(pick.colorId)}" data-color="${c.id}" style="--c:${c.hex}">
+    <button class="swatch" role="radio" aria-checked="${String(c.id) === String(pick.colorId)}" data-color="${c.id}" style="--c:${sw(c)}">
       <i></i><span>${esc(c.name)}</span>
     </button>`).join('');
   const chosen = colorById(pick.colorId);
@@ -277,7 +284,7 @@ function cartItems() {
 function colorSelect(i) {
   const pc = colorsFor(i.sku);
   if (!pc.length) return '';
-  return `<label class="ci-color ${i.color ? '' : 'missing'}" style="--c:${i.color?.hex || 'transparent'}">
+  return `<label class="ci-color ${i.color ? '' : 'missing'}" style="--c:${sw(i.color)}">
       <i aria-hidden="true"></i>
       <select data-color-of="${esc(i.key)}" aria-label="צבע עבור ${esc(i.name)}">
         ${i.color ? '' : '<option value="" selected>בחרו צבע</option>'}
@@ -289,13 +296,20 @@ function colorSelect(i) {
 function renderCart() {
   const items = cartItems();
   const count = items.reduce((n, i) => n + i.qty, 0);
-  const total = items.reduce((n, i) => n + i.qty * i.price, 0);
+  const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0);
+  const discount = discountOf(subtotal);
+  const total = subtotal - discount;
   $('#cartCount').textContent = count;
   $('#cartBar').hidden = count === 0;
   $('#cartBarCount').textContent = count;
   $('#cartBarTotal').textContent = ils(total);
   document.body.classList.toggle('has-cart', count > 0);
   $('#cartTotal').textContent = ils(total);
+  $('#discountRow').hidden = !discount;
+  $('#subtotalRow').hidden = !discount;
+  $('#cartSubtotal').textContent = ils(subtotal);
+  $('#discountLabel').textContent = coupon ? `הנחה (${coupon.code})` : 'הנחה';
+  $('#cartDiscount').textContent = `−${ils(discount)}`;
   $('#cartEmpty').hidden = items.length > 0 || !$('#orderDone').hidden;
   $('#orderForm').hidden = items.length === 0 || !$('#orderDone').hidden;
   $('#drawerFoot').hidden = items.length === 0;
@@ -340,6 +354,41 @@ document.addEventListener('keydown', (e) => {
   if (!picker.hidden) closePicker(); else closeCart();
 });
 
+/* coupon form */
+function couponMsg(text, ok) {
+  const m = $('#couponMsg'); m.textContent = text; m.hidden = !text; m.classList.toggle('ok', !!ok);
+}
+function setCoupon(c) {
+  coupon = c;
+  $('#couponForm').classList.toggle('applied', !!c);
+  $('#couponCode').readOnly = !!c;
+  $('#couponApply').textContent = c ? 'הסרה' : 'הפעלה';
+  try { c ? localStorage.setItem('noamaker-coupon', c.code) : localStorage.removeItem('noamaker-coupon'); } catch { /* ignore */ }
+  renderCart();
+}
+async function applyCoupon(code, { quiet = false } = {}) {
+  code = String(code || '').trim().toUpperCase();
+  if (!code) return;
+  const b = $('#couponApply'); b.disabled = true;
+  try {
+    const c = await checkCoupon(code);
+    if (c) { $('#couponCode').value = c.code; setCoupon(c); couponMsg(`${c.label || 'קופון'} הופעל 🎉`, true); }
+    else { setCoupon(null); if (!quiet) couponMsg('הקוד לא תקף או שפג תוקפו 😕'); }
+  } catch { if (!quiet) couponMsg('לא הצלחתי לבדוק את הקוד, נסו שוב'); }
+  b.disabled = false;
+}
+$('#couponForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (coupon) { setCoupon(null); $('#couponCode').value = ''; couponMsg(''); $('#couponCode').focus(); }
+  else applyCoupon($('#couponCode').value);
+});
+// remember a coupon between visits, and accept ?coupon=CODE links
+try {
+  const fromUrl = new URLSearchParams(location.search).get('coupon');
+  const saved = fromUrl || localStorage.getItem('noamaker-coupon');
+  if (saved) { $('#couponCode').value = saved.toUpperCase(); applyCoupon(saved, { quiet: !fromUrl }); }
+} catch { /* ignore */ }
+
 /* ---------- send order: save to the workshop's order list, then WhatsApp ---------- */
 function waUrl(text) { return `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`; }
 
@@ -373,6 +422,7 @@ $('#sendOrder').addEventListener('click', async () => {
     const { data: no, error } = await sb.rpc('place_order', {
       p_name: data.name.trim(), p_address: data.address.trim(), p_phone: data.phone.trim(), p_notes: (data.notes || '').trim(),
       p_items: items.map((i) => ({ sku: i.sku, name: i.name, color_id: i.color ? Number(i.color.id) : null, qty: i.qty, unit_price: i.price })),
+      p_coupon: coupon?.code || null,
     });
     if (error) throw error;
     orderNo = no;
@@ -380,12 +430,15 @@ $('#sendOrder').addEventListener('click', async () => {
     console.warn('order not saved, sending by WhatsApp only', e);
   }
 
-  const total = items.reduce((n, i) => n + i.qty * i.price, 0);
+  const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0);
+  const discount = discountOf(subtotal);
+  const total = subtotal - discount;
   const lines = [
     `היי נועם! 👋 הזמנה חדשה מנועמייקר${orderNo ? ` (#${orderNo})` : ''}:`,
     '',
     ...items.map((i) => `• ${i.name}${i.color ? ` – ${i.color.name}` : ''} (${i.sku}) × ${i.qty} = ${ils(i.qty * i.price)}`),
     '',
+    ...(discount ? [`סכום: ${ils(subtotal)}`, `קופון ${coupon.code}: −${ils(discount)}`] : []),
     `סה״כ: ${ils(total)}`,
     '',
     `שם: ${data.name}`,
@@ -400,6 +453,7 @@ $('#sendOrder').addEventListener('click', async () => {
 
   // success state
   cart = {}; save();
+  setCoupon(null); $('#couponCode').value = ''; couponMsg('');
   $('#doneNo').textContent = orderNo ? `#${orderNo}` : '';
   $('#doneWa').href = url;
   $('#orderDone').hidden = false;

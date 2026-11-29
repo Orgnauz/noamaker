@@ -243,6 +243,14 @@
       </form>
     </div>
     <div class="drawer-foot" id="drawerFoot">
+      <form class="coupon" id="couponForm" novalidate>
+        <label for="couponCode" class="sr-only">קוד קופון</label>
+        <input id="couponCode" name="coupon" placeholder="יש לכם קוד קופון?" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        <button class="btn btn-ghost btn-sm" id="couponApply" type="submit">הפעלה</button>
+      </form>
+      <p class="coupon-msg" id="couponMsg" role="status" hidden></p>
+      <div class="sub-row" id="subtotalRow" hidden><span>סכום ביניים</span><span id="cartSubtotal">0 ₪</span></div>
+      <div class="sub-row discount" id="discountRow" hidden><span id="discountLabel">הנחה</span><span id="cartDiscount">0 ₪</span></div>
       <div class="total"><span>סה״כ לתשלום</span><strong id="cartTotal">0 ₪</strong></div>
       <p class="pay-note">התשלום ב<strong>פייבוקס יאנג</strong> לנועם, אחרי שאאשר את ההזמנה בוואטסאפ.</p>
       <button class="btn btn-wa" id="sendOrder">
