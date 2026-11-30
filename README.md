@@ -69,3 +69,12 @@ npm run dev            # האתר רץ על http://localhost:5173
 ## פרטיות
 
 לאתר יש `noindex` כדי שלא יופיע בגוגל – הוא מיועד לשיתוף בקבוצות הקיבוץ.
+
+## ניטור ואנליטיקה (PostHog)
+
+החנות מחוברת לפרויקט **Noamaker** ב-PostHog (ענן US). ההגדרות ב-`src/config.js` (`POSTHOG`), הקוד ב-`src/analytics.js`. דף הניהול לא נמדד.
+
+- **אוטומטי:** צפיות בדף, קליקים, הקלטות סשן, מפות חום, Web Vitals, שגיאות JS.
+- **אירועים:** `category_selected`, `product_searched`, `products_sorted`, `color_picker_opened`, `product_added_to_cart`, `product_removed_from_cart`, `cart_opened`, `coupon_applied` / `coupon_rejected`, `checkout_started`, `checkout_validation_error`, `order_placed` (סכום, פריטים, קופון – בלי פרטים אישיים).
+- **פרטיות:** שם, כתובת וטלפון לא נשלחים לעולם; שדות מוסתרים בהקלטות, המבקרים אנונימיים, וכתובות IP נמחקות.
+- **בפיתוח מקומי** לא נשלחים אירועים. כדי לבדוק: `VITE_POSTHOG_DEV=1 npm run dev`.
