@@ -99,5 +99,6 @@ insert into public.product_workshop (sku, makerworld_url, grams, print_hours, pr
 ('ORG-106', 'https://makerworld.com/en/models/3228369', 712.0, 26.37, 'ברירת מחדל (חד-צבעי)', 3),
 ('ORG-107', 'https://makerworld.com/en/models/2857719', 414.0, 11.03, 'רב-צבעי – אין פרופיל חד-צבעי מלא', 2),
 ('ORG-108', 'https://makerworld.com/en/models/3349293', 41.0, 3.48, 'ברירת מחדל (חד-צבעי)', 3),
-('ORG-109', 'https://makerworld.com/en/models/3288580', 14.0, 0.79, 'רב-צבעי – אין פרופיל חד-צבעי מלא', 1)
+('ORG-109', 'https://makerworld.com/en/models/3288580', 14.0, 0.79, 'רב-צבעי – אין פרופיל חד-צבעי מלא', 1),
+('ORG-111', 'https://makerworld.com/en/models/3457234', 267.0, 7.3, 'ברירת מחדל (חד-צבעי) – 0.2mm, 2 walls, 15% infill (profile 3944641)', 2)
 on conflict (sku) do update set makerworld_url = excluded.makerworld_url, grams = excluded.grams, print_hours = excluded.print_hours, profile = excluded.profile, plates = excluded.plates;

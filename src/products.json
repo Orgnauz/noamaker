@@ -798,5 +798,13 @@
   "category": "fidget",
   "price": 25,
   "image": "/assets/products/ORG-109.webp"
+ },
+ {
+  "sku": "ORG-111",
+  "name": "מדף מקלחת תלוי לקיר זכוכית",
+  "subcategory": "אמבטיה",
+  "category": "bath",
+  "price": 100,
+  "image": null
  }
 ]
