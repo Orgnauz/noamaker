@@ -26,3 +26,9 @@ export const SUPABASE = {
   url: 'https://ebztdhtujhoowguuhduu.supabase.co',
   key: 'sb_publishable_NxKMVyiAlcQl2BdOzOrBzw_aKEECsAL',
 };
+
+// PostHog analytics & monitoring (project "Noamaker"). The project key is public by design.
+export const POSTHOG = {
+  key: 'phc_tZ2S9ky3TEcA9j2jxDRftkWL4GxwhLJPh6iPbcGsEaUU',
+  host: 'https://us.i.posthog.com',
+};

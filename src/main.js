@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import products from './products.json';
 import { STORE, CATEGORIES } from './config.js';
 import { sb, fetchColors, fetchProductSettings, checkCoupon } from './supabase.js';
+import { track, trackError } from './analytics.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,6 +108,7 @@ $('#cats').addEventListener('click', (e) => {
   const b = e.target.closest('.cat');
   if (!b) return;
   state.cat = b.dataset.cat;
+  track('category_selected', { category: state.cat });
   $$('.cat').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b); });
   renderGrid(true);
   b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -165,8 +167,13 @@ function renderGrid(animate = false) {
   ScrollTrigger.refresh();
 }
 
-$('#search').addEventListener('input', (e) => { state.q = e.target.value.trim(); renderGrid(); });
-$('#sort').addEventListener('change', (e) => { state.sort = e.target.value; renderGrid(true); });
+let searchT;
+$('#search').addEventListener('input', (e) => {
+  state.q = e.target.value.trim(); renderGrid();
+  clearTimeout(searchT);
+  if (state.q) searchT = setTimeout(() => track('product_searched', { query: state.q, results: filtered().length }), 1200);
+});
+$('#sort').addEventListener('change', (e) => { state.sort = e.target.value; renderGrid(true); track('products_sorted', { sort: state.sort }); });
 
 $('#grid').addEventListener('click', (e) => {
   const b = e.target.closest('[data-add]');
@@ -187,6 +194,8 @@ function addToCart(sku, colorId, btn) {
   const k = keyOf(sku, colorId);
   cart[k] = (cart[k] || 0) + 1;
   save(); renderCart();
+  { const p = bySku[sku], c = colorById(colorId);
+    track('product_added_to_cart', { sku, name: p?.name, category: p?.category, price: p?.price, color: c?.name ?? null, cart_items: Object.values(cart).reduce((n, q) => n + q, 0) }); }
   if (btn) {
     btn.classList.add('in');
     btn.textContent = `בסל (${qtyOfSku(sku)}) +`;
@@ -212,6 +221,7 @@ function renderSwatches() {
 function openPicker(sku, btn) {
   const p = bySku[sku];
   pick = { sku, colorId: null, btn, lastFocus: document.activeElement };
+  track('color_picker_opened', { sku, name: p.name, colors: colorsFor(sku).length });
   $('#pickerName').textContent = `${p.name} · ${ils(p.price)}`;
   const th = $('#pickerThumb'); th.classList.remove('is-loaded'); th.src = p.image || catOf(p.category).art; revealCached(picker);
   renderSwatches();
@@ -262,6 +272,7 @@ function flyToCart(btn) {
 }
 
 function setQty(key, qty) {
+  if (qty <= 0) track('product_removed_from_cart', { sku: splitKey(key).sku });
   if (qty <= 0) delete cart[key]; else cart[key] = qty;
   save(); renderCart(); renderGrid();
 }
@@ -337,6 +348,7 @@ $('#cartList').addEventListener('change', (e) => {
 /* drawer */
 const drawer = $('#drawer'), backdrop = $('#backdrop');
 function openCart() {
+  { const items = cartItems(); track('cart_opened', { items: items.reduce((n, i) => n + i.qty, 0), value: items.reduce((n, i) => n + i.qty * i.price, 0) }); }
   backdrop.hidden = false; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock'); $('#cartClose').focus();
 }
@@ -372,9 +384,9 @@ async function applyCoupon(code, { quiet = false } = {}) {
   const b = $('#couponApply'); b.disabled = true;
   try {
     const c = await checkCoupon(code);
-    if (c) { $('#couponCode').value = c.code; setCoupon(c); couponMsg(`${c.label || 'קופון'} הופעל 🎉`, true); }
-    else { setCoupon(null); if (!quiet) couponMsg('הקוד לא תקף או שפג תוקפו 😕'); }
-  } catch { if (!quiet) couponMsg('לא הצלחתי לבדוק את הקוד, נסו שוב'); }
+    if (c) { $('#couponCode').value = c.code; setCoupon(c); couponMsg(`${c.label || 'קופון'} הופעל 🎉`, true); track('coupon_applied', { code: c.code, percent: c.percent ?? null, amount: c.amount ?? null, auto: quiet }); }
+    else { setCoupon(null); if (!quiet) { couponMsg('הקוד לא תקף או שפג תוקפו 😕'); track('coupon_rejected', { code }); } }
+  } catch (e) { trackError(e, { where: 'check_coupon' }); if (!quiet) couponMsg('לא הצלחתי לבדוק את הקוד, נסו שוב'); }
   b.disabled = false;
 }
 $('#couponForm').addEventListener('submit', (e) => {
@@ -399,18 +411,21 @@ $('#sendOrder').addEventListener('click', async () => {
   const err = $('#formError');
   const items = cartItems();
   if (missing.length) {
+    track('checkout_validation_error', { reason: 'missing_fields', fields: missing });
     err.textContent = 'רגע! צריך למלא שם, כתובת וטלפון כדי שאדע לאן להביא 🙂';
     err.hidden = false;
     f.querySelector(`[name="${missing[0]}"]`).focus();
     return;
   }
   if (items.some((i) => colorsFor(i.sku).length && !i.color)) {
+    track('checkout_validation_error', { reason: 'missing_color' });
     err.textContent = 'נשאר לבחור צבע לכל מוצר בסל 🎨';
     err.hidden = false;
     $('#cartList .ci-color.missing select')?.focus();
     return;
   }
   err.hidden = true;
+  track('checkout_started', { items: items.reduce((n, i) => n + i.qty, 0) });
 
   const btn = $('#sendOrder');
   btn.disabled = true; btn.classList.add('is-busy');
@@ -428,6 +443,7 @@ $('#sendOrder').addEventListener('click', async () => {
     orderNo = no;
   } catch (e) {
     console.warn('order not saved, sending by WhatsApp only', e);
+    trackError(e, { where: 'place_order' });
   }
 
   const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0);
@@ -450,6 +466,13 @@ $('#sendOrder').addEventListener('click', async () => {
   ].filter((l) => l !== null);
   const url = waUrl(lines.join('\n'));
   if (win) win.location.href = url; else window.location.href = url;
+  track('order_placed', {
+    order_no: orderNo, saved_to_db: orderNo != null,
+    items: items.reduce((n, i) => n + i.qty, 0), lines: items.length,
+    subtotal, discount, total, currency: 'ILS', coupon: coupon?.code || null,
+    skus: items.map((i) => i.sku), categories: [...new Set(items.map((i) => bySku[i.sku]?.category))],
+    whatsapp_popup_blocked: !win,
+  });
 
   // success state
   cart = {}; save();
