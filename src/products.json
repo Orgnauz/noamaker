@@ -4,7 +4,7 @@
   "name": "קערה פיסולית עם שקיפות",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 90,
+  "price": 70,
   "image": "/assets/products/ORG-001.webp"
  },
  {
@@ -12,7 +12,7 @@
   "name": "קערה מודרנית לכל דבר",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 115,
+  "price": 90,
   "image": "/assets/products/ORG-002.webp"
  },
  {
@@ -20,7 +20,7 @@
   "name": "קערה נמוכה בעיצוב פסים",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 65,
+  "price": 50,
   "image": "/assets/products/ORG-003.webp"
  },
  {
@@ -28,7 +28,7 @@
   "name": "קערת אחסון במרקם פאזי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 65,
+  "price": 50,
   "image": "/assets/products/ORG-004.webp"
  },
  {
@@ -36,7 +36,7 @@
   "name": "בולדוג צרפתי משרת – מגש יוקרה",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 95,
+  "price": 75,
   "image": "/assets/products/ORG-005.webp"
  },
  {
@@ -44,7 +44,7 @@
   "name": "קערה אובלית במרקם פאזי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-006.webp"
  },
  {
@@ -52,7 +52,7 @@
   "name": "קרוסלת תכשיטים מסתובבת",
   "subcategory": "תכשיטים ואקססוריז",
   "category": "jewelry",
-  "price": 125,
+  "price": 100,
   "image": "/assets/products/ORG-007.webp"
  },
  {
@@ -60,7 +60,7 @@
   "name": "עץ תכשיטים עם מגירה",
   "subcategory": "תכשיטים ואקססוריז",
   "category": "jewelry",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-008.webp"
  },
  {
@@ -68,7 +68,7 @@
   "name": "מעמד תצוגה מודרני לתכשיטים",
   "subcategory": "תכשיטים ואקססוריז",
   "category": "jewelry",
-  "price": 80,
+  "price": 65,
   "image": "/assets/products/ORG-009.webp"
  },
  {
@@ -76,7 +76,7 @@
   "name": "מארגן תכשיטים ושעונים הכל-באחד",
   "subcategory": "תכשיטים ואקססוריז",
   "category": "jewelry",
-  "price": 95,
+  "price": 75,
   "image": "/assets/products/ORG-010.webp"
  },
  {
@@ -84,7 +84,7 @@
   "name": "מעמד מודרני למשקפיים",
   "subcategory": "תכשיטים ואקססוריז",
   "category": "jewelry",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-011.webp"
  },
  {
@@ -92,7 +92,7 @@
   "name": "מגש ניקוז ג'פנדי לספוג וסבון",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-012.webp"
  },
  {
@@ -100,7 +100,7 @@
   "name": "קערת נוי ג'פנדי Lapillu",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-013.webp"
  },
  {
@@ -108,7 +108,7 @@
   "name": "מגש ג'פנדי מצולע – זן",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-014.webp"
  },
  {
@@ -116,7 +116,7 @@
   "name": "מתקן נייר מגבת ג'פנדי",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-015.webp"
  },
  {
@@ -124,7 +124,7 @@
   "name": "קערת אחסון ג'פנדי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 55,
+  "price": 45,
   "image": "/assets/products/ORG-016.webp"
  },
  {
@@ -132,7 +132,7 @@
   "name": "אגרטל ג'פנדי מודרני",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 190,
+  "price": 150,
   "image": "/assets/products/ORG-017.webp"
  },
  {
@@ -140,7 +140,7 @@
   "name": "מעמד ג'פנדי למברשות שיניים",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 75,
+  "price": 60,
   "image": "/assets/products/ORG-018.webp"
  },
  {
@@ -148,7 +148,7 @@
   "name": "קערת חטיפים 4 תאים",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-019.webp"
  },
  {
@@ -156,7 +156,7 @@
   "name": "וו תלייה למגבת מקלחת",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 20,
+  "price": 15,
   "image": "/assets/products/ORG-020.webp"
  },
  {
@@ -164,7 +164,7 @@
   "name": "זוג אגרטלי ג'פנדי",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 290,
+  "price": 230,
   "image": "/assets/products/ORG-021.webp"
  },
  {
@@ -172,7 +172,7 @@
   "name": "מגש מודרני",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 50,
+  "price": 40,
   "image": "/assets/products/ORG-022.webp"
  },
  {
@@ -180,7 +180,7 @@
   "name": "מגש נוי ג'פנדי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 75,
+  "price": 60,
   "image": "/assets/products/ORG-023.webp"
  },
  {
@@ -188,7 +188,7 @@
   "name": "מפריד חלמונים",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-024.webp"
  },
  {
@@ -196,7 +196,7 @@
   "name": "מדף כניסה עם ווים למפתחות (קשת)",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 90,
+  "price": 70,
   "image": "/assets/products/ORG-025.webp"
  },
  {
@@ -204,7 +204,7 @@
   "name": "מגש אחסון רב-שימושי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-026.webp"
  },
  {
@@ -212,7 +212,7 @@
   "name": "סט נוי וואבי-סאבי יפני",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 80,
+  "price": 65,
   "image": "/assets/products/ORG-027.webp"
  },
  {
@@ -220,7 +220,7 @@
   "name": "מארגן אמבטיה מודרני",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 160,
+  "price": 130,
   "image": "/assets/products/ORG-028.webp"
  },
  {
@@ -228,7 +228,7 @@
   "name": "דרקון לבן קטן מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-030.webp"
  },
  {
@@ -236,7 +236,7 @@
   "name": "מייבש סכו\"ם",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 150,
+  "price": 120,
   "image": "/assets/products/ORG-031.webp"
  },
  {
@@ -244,7 +244,7 @@
   "name": "כופתה מסתובבת עם קופסה",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 50,
+  "price": 40,
   "image": "/assets/products/ORG-033.webp"
  },
  {
@@ -252,7 +252,7 @@
   "name": "מחזיק מפתחות קליקר שן",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 20,
+  "price": 15,
   "image": "/assets/products/ORG-034.webp"
  },
  {
@@ -260,7 +260,7 @@
   "name": "פידג'ט מקרונים מדורג",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-035.webp"
  },
  {
@@ -268,7 +268,7 @@
   "name": "מעמד שולחני לשלטים",
   "subcategory": "שלטים ושונות",
   "category": "home",
-  "price": 65,
+  "price": 50,
   "image": "/assets/products/ORG-036.webp"
  },
  {
@@ -276,7 +276,7 @@
   "name": "מחזיק כלי מטבח מודולרי",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-038.webp"
  },
  {
@@ -284,7 +284,7 @@
   "name": "מארגן כיור מודרני",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 105,
+  "price": 85,
   "image": "/assets/products/ORG-039.webp"
  },
  {
@@ -292,7 +292,7 @@
   "name": "וו קיר למעיל ולמגבת",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-040.webp"
  },
  {
@@ -300,7 +300,7 @@
   "name": "מגש כניסה Keanu",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 80,
+  "price": 65,
   "image": "/assets/products/ORG-041.webp"
  },
  {
@@ -308,7 +308,7 @@
   "name": "סט 3 מחזיקי כלי מטבח דו-גווני",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 160,
+  "price": 130,
   "image": "/assets/products/ORG-042.webp"
  },
  {
@@ -316,7 +316,7 @@
   "name": "תמנון מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 75,
+  "price": 60,
   "image": "/assets/products/ORG-044.webp"
  },
  {
@@ -324,7 +324,7 @@
   "name": "דרקון קריסטל מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 60,
+  "price": 50,
   "image": "/assets/products/ORG-045.webp"
  },
  {
@@ -332,7 +332,7 @@
   "name": "מדף כניסה ומחזיק מפתחות LineDock",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 160,
+  "price": 130,
   "image": "/assets/products/ORG-046.webp"
  },
  {
@@ -340,7 +340,7 @@
   "name": "מחזיק מפתחות \"HOME\" עם מדף",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-047.webp"
  },
  {
@@ -348,7 +348,7 @@
   "name": "מחזיק מפתחות Home עם מגש",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 110,
+  "price": 90,
   "image": "/assets/products/ORG-048.webp"
  },
  {
@@ -356,7 +356,7 @@
   "name": "מדף קיר נוטף",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-049.webp"
  },
  {
@@ -364,7 +364,7 @@
   "name": "מעמד שלטים Depot",
   "subcategory": "שלטים ושונות",
   "category": "home",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-050.webp"
  },
  {
@@ -372,7 +372,7 @@
   "name": "מדף קיר בדמוי לוחות עץ",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 110,
+  "price": 90,
   "image": "/assets/products/ORG-051.webp"
  },
  {
@@ -380,7 +380,7 @@
   "name": "וו תלייה ננעל אוטומטית",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-052.webp"
  },
  {
@@ -388,7 +388,7 @@
   "name": "מדף קשת ומחזיק מפתחות ArchLine",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-053.webp"
  },
  {
@@ -396,7 +396,7 @@
   "name": "וו מגבת כבידה מצולע",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-054.webp"
  },
  {
@@ -404,7 +404,7 @@
   "name": "מדף כניסה משושה עם ווים",
   "subcategory": "כניסה ומפתחות",
   "category": "entrance",
-  "price": 95,
+  "price": 75,
   "image": "/assets/products/ORG-057.webp"
  },
  {
@@ -412,7 +412,7 @@
   "name": "תפוח פידג'ט מסתובב",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-058.webp"
  },
  {
@@ -420,7 +420,7 @@
   "name": "טריגון גמיש",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 35,
+  "price": 30,
   "image": "/assets/products/ORG-059.webp"
  },
  {
@@ -428,7 +428,7 @@
   "name": "כדור פידג'ט ספירלי חושי",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 60,
+  "price": 50,
   "image": "/assets/products/ORG-060.webp"
  },
  {
@@ -436,7 +436,7 @@
   "name": "נחש מפרקי Zephyra",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-061.webp"
  },
  {
@@ -444,7 +444,7 @@
   "name": "רוח רפאים טלסקופית",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-062.webp"
  },
  {
@@ -452,7 +452,7 @@
   "name": "ביצת דרקון להפגת מתחים",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 65,
+  "price": 50,
   "image": "/assets/products/ORG-063.webp"
  },
  {
@@ -460,7 +460,7 @@
   "name": "תפוח ספירלי",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-065.webp"
  },
  {
@@ -468,7 +468,7 @@
   "name": "קליקר כוס ראמן",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-067.webp"
  },
  {
@@ -476,7 +476,7 @@
   "name": "קוביית גבינה מסתובבת",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 55,
+  "price": 45,
   "image": "/assets/products/ORG-068.webp"
  },
  {
@@ -484,7 +484,7 @@
   "name": "תמנון פידג'ט מסתובב",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-069.webp"
  },
  {
@@ -492,7 +492,7 @@
   "name": "גלידה נמסה טלסקופית",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-070.webp"
  },
  {
@@ -500,7 +500,7 @@
   "name": "אבטיח פידג'ט מסתובב",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 90,
+  "price": 70,
   "image": "/assets/products/ORG-071.webp"
  },
  {
@@ -508,7 +508,7 @@
   "name": "כוכב ים גמיש",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-072.webp"
  },
  {
@@ -516,7 +516,7 @@
   "name": "טבעת פידג'ט גמישה",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-073.webp"
  },
  {
@@ -524,7 +524,7 @@
   "name": "קליקר כופתאות חמודות",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 35,
+  "price": 30,
   "image": "/assets/products/ORG-074.webp"
  },
  {
@@ -532,7 +532,7 @@
   "name": "באו באנס מסתובבים",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-075.webp"
  },
  {
@@ -540,7 +540,7 @@
   "name": "כדור פידג'ט מסתובב",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 50,
+  "price": 40,
   "image": "/assets/products/ORG-076.webp"
  },
  {
@@ -548,7 +548,7 @@
   "name": "כדור ספינר לחיצה HelixCore",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 40,
+  "price": 30,
   "image": "/assets/products/ORG-077.webp"
  },
  {
@@ -556,7 +556,7 @@
   "name": "ספירלה בלתי אפשרית – משושה",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 35,
+  "price": 30,
   "image": "/assets/products/ORG-078.webp"
  },
  {
@@ -564,7 +564,7 @@
   "name": "ספינר מעבר בלתי אפשרי",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 35,
+  "price": 30,
   "image": "/assets/products/ORG-079.webp"
  },
  {
@@ -572,7 +572,7 @@
   "name": "ספינר מחומש PentaFlex",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-080.webp"
  },
  {
@@ -580,7 +580,7 @@
   "name": "ספינר קלאסי",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-081.webp"
  },
  {
@@ -588,7 +588,7 @@
   "name": "ספינר קליק ללא מיסב",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-082.webp"
  },
  {
@@ -596,7 +596,7 @@
   "name": "כופתה קוואי עם פפיון",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-083.webp"
  },
  {
@@ -604,7 +604,7 @@
   "name": "סט מארגני אמבטיה חמודים",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-084.webp"
  },
  {
@@ -612,7 +612,7 @@
   "name": "דרקון שלג מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-085.webp"
  },
  {
@@ -620,7 +620,7 @@
   "name": "זוג מחזיקי נרות טי-לייט",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 70,
+  "price": 55,
   "image": "/assets/products/ORG-086.webp"
  },
  {
@@ -628,7 +628,7 @@
   "name": "מדף גלי Ondina",
   "subcategory": "מדפים ומתלים",
   "category": "entrance",
-  "price": 95,
+  "price": 75,
   "image": "/assets/products/ORG-087.webp"
  },
  {
@@ -636,7 +636,7 @@
   "name": "שלישיית אגרטלי ג'פנדי",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 65,
+  "price": 50,
   "image": "/assets/products/ORG-089.webp"
  },
  {
@@ -644,7 +644,7 @@
   "name": "סט נוי קטן ג'פנדי",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-090.webp"
  },
  {
@@ -652,7 +652,7 @@
   "name": "מארגן אמבטיה מתנקז",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 175,
+  "price": 140,
   "image": "/assets/products/ORG-091.webp"
  },
  {
@@ -660,7 +660,7 @@
   "name": "מגש ג'פנדי מצולע אובלי",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-092.webp"
  },
  {
@@ -668,7 +668,7 @@
   "name": "אקסולוטל מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 60,
+  "price": 50,
   "image": "/assets/products/ORG-093.webp"
  },
  {
@@ -676,7 +676,7 @@
   "name": "מנגו מפרקי",
   "subcategory": "דמויות מפרקיות",
   "category": "flexi",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-094.webp"
  },
  {
@@ -684,7 +684,7 @@
   "name": "מחזיק מפתחות קליקר חיננית",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 30,
+  "price": 25,
   "image": "/assets/products/ORG-095.webp"
  },
  {
@@ -692,7 +692,7 @@
   "name": "מיני קליקר כופתאות",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-096.webp"
  },
  {
@@ -700,7 +700,7 @@
   "name": "קליקר גולגולת שדים",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-097.webp"
  },
  {
@@ -708,7 +708,7 @@
   "name": "סט נוי ג'פנדי LOVE",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 170,
+  "price": 135,
   "image": "/assets/products/ORG-098.webp"
  },
  {
@@ -716,7 +716,7 @@
   "name": "מתקן נייר מגבת מודרני",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-099.webp"
  },
  {
@@ -724,7 +724,7 @@
   "name": "קופסאות יוקרה עם מכסה",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 120,
+  "price": 95,
   "image": "/assets/products/ORG-100.webp"
  },
  {
@@ -732,7 +732,7 @@
   "name": "קערת פריחה",
   "subcategory": "קערות ומגשים",
   "category": "home",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-101.webp"
  },
  {
@@ -740,7 +740,7 @@
   "name": "מארגן אמבטיה תלוי NAMI",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 85,
+  "price": 70,
   "image": "/assets/products/ORG-102.webp"
  },
  {
@@ -748,7 +748,7 @@
   "name": "מחזיק כלי מטבח ג'פנדי",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 140,
+  "price": 125,
   "image": "/assets/products/ORG-103.webp"
  },
  {
@@ -756,7 +756,7 @@
   "name": "מעמד שלטים מדורג",
   "subcategory": "שלטים ושונות",
   "category": "home",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-104.webp"
  },
  {
@@ -764,7 +764,7 @@
   "name": "כיסוי לקופסת טישו בועות",
   "subcategory": "עיצוב ואגרטלים",
   "category": "home",
-  "price": 95,
+  "price": 75,
   "image": "/assets/products/ORG-105.webp"
  },
  {
@@ -772,7 +772,7 @@
   "name": "מעמד נייר טואלט מודרני",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 150,
+  "price": 135,
   "image": "/assets/products/ORG-106.webp"
  },
  {
@@ -780,7 +780,7 @@
   "name": "מתקן נייר מגבת Aura",
   "subcategory": "מטבח",
   "category": "kitchen",
-  "price": 110,
+  "price": 90,
   "image": "/assets/products/ORG-107.webp"
  },
  {
@@ -788,7 +788,7 @@
   "name": "קליקר גולגולת ומוח",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 45,
+  "price": 35,
   "image": "/assets/products/ORG-108.webp"
  },
  {
@@ -796,7 +796,7 @@
   "name": "מחזיק מפתחות קליקר פפיון",
   "subcategory": "צעצועי פידג'ט",
   "category": "fidget",
-  "price": 25,
+  "price": 20,
   "image": "/assets/products/ORG-109.webp"
  },
  {
@@ -804,7 +804,7 @@
   "name": "מדף מקלחת תלוי לקיר זכוכית",
   "subcategory": "אמבטיה",
   "category": "bath",
-  "price": 90,
+  "price": 70,
   "image": "/assets/products/ORG-111.webp"
  }
 ]
